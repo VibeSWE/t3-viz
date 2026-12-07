@@ -37,7 +37,7 @@
   "scripts": {
     "build": "node scripts/build-dist.ts",
     "prepack": "node scripts/build-dist.ts",
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.ts\"",
     "mcp": "node src/server.ts",
     "gallery": "node scripts/gallery.ts"
   }
