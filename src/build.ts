@@ -27,6 +27,9 @@ export interface BuildErr {
   errors: string[];
 }
 
+/** Kept in sync with package.json by scripts/build-dist.ts. */
+export const VERSION = "0.2.0";
+
 export function outDir(): string {
   return process.env.T3_VIZ_OUT_DIR || join(tmpdir(), "t3-viz");
 }

@@ -14,18 +14,46 @@ Zero dependencies. Requires Node ≥ 23.6, which runs `.ts` directly.
 
 ## Setup
 
-MCP (one tool, `viz_build`):
+Requires Node 20+. No install step: `npx` fetches the package on first use.
+
+Check it works:
 
 ```sh
-claude mcp add t3-viz -- node /path/to/t3-viz/src/server.ts
+npx -y t3-viz --check
 ```
 
-Any MCP client works: the server speaks stdio JSON-RPC. Agents without MCP can
-use the CLI, which prints the same guidance:
+Add the MCP server (one tool, `viz_build`) to your agent:
+
+- **Claude Code**
+
+  ```sh
+  claude mcp add t3-viz -- npx -y t3-viz mcp
+  ```
+
+- **Codex** (`~/.codex/config.toml`)
+
+  ```toml
+  [mcp_servers.t3-viz]
+  command = "npx"
+  args = ["-y", "t3-viz", "mcp"]
+  ```
+
+- **OpenCode** (`opencode.json`)
+
+  ```json
+  { "mcp": { "t3-viz": { "type": "local", "command": ["npx", "-y", "t3-viz", "mcp"] } } }
+  ```
+
+- **Any other MCP client**: command `npx`, args `["-y", "t3-viz", "mcp"]`, stdio transport.
+
+Restart the agent after adding it. Agents without MCP can use the CLI, which
+prints the same guidance:
 
 ```sh
-node src/cli.ts spec.json        # "Built line. Now call html_render with {...}"
+npx -y t3-viz spec.json          # "Built line. Now call html_render with {...}"
 ```
+
+Charts are written to `$TMPDIR/t3-viz` (set `T3_VIZ_OUT_DIR` to change it).
 
 ## Kinds
 
@@ -82,6 +110,10 @@ The full tool description the model sees is in
 
 ## Develop
 
+Source is TypeScript run directly by Node 23.6+ (no build step while
+developing). `npm run build` strips types into `dist/` for the published
+package; `prepack` runs it automatically.
+
 ```sh
 npm test                               # unit + contract lint + MCP stdio round-trip
 node scripts/gallery.ts out.html       # every example on one page
@@ -117,3 +149,7 @@ draw a profile picture from a photo, models had earlier faked it with a
 heatmap pixel grid (5-6 attempts, up to 9.9M tokens); with `image` they built
 it in 1-3 attempts and 0.2-0.3M tokens. All of them asked for crop framing,
 which became `focus`, `zoom` and `ring`.
+
+## License
+
+MIT
