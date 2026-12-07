@@ -20,6 +20,7 @@ Pick kind:
 - histogram: distribution of raw values. Pass the raw numbers; the tool bins them and marks median and p95
 - scatter: relationship between two numbers per item; rows [label, x, y] (+ optional group name)
 - heatmap: a grid of values, rows × columns (day × hour, node × metric), or many series whose shapes you want to compare
+- image: show a picture from a local file (png, jpg, gif, webp, svg). "style": photo (default), duotone (tinted in the theme color, reads well in light and dark), pixel (pixel-art look, "pixels": 32 = cells across), pixel-duotone. "shape": rounded | circle | square. "size": small | medium | large | full | px. "focus": [x, y] point to keep in frame (0-1, [0,0] = top left) or "face"; "zoom": 1.5 crops closer; "ring": true draws a thin border. Not for data; remote URLs must be downloaded first
 - stat-row: 1–6 headline numbers
 - table: exact values, many columns (sortable; filter box when >10 rows)
 - flow: architecture / pipeline / dependency diagram
@@ -48,6 +49,7 @@ Examples:
 {"kind":"histogram","title":"Request latency","unit":"ms","values":[41,38,52,47,120,44,39,61]}
 {"kind":"scatter","title":"CPU vs p99","xUnit":"%","yUnit":"ms","columns":["node","cpu","p99"],"rows":[["mini-01",41,120],["mini-02",12,64]]}
 {"kind":"heatmap","title":"Errors by hour","columns":["day","00h","01h","02h"],"rows":[["Mon",4,2,1],["Tue",3,2,1]]}
+{"kind":"image","title":"Team avatar","file":"/tmp/avatar.jpg","shape":"circle","focus":"face","zoom":1.4,"ring":true}
 {"kind":"stat-row","title":"Release gate","rows":[["Conformance","462/462"],["p99 latency","41 ms","-12%"],["Restarts",0]]}
 {"kind":"table","title":"Nodes","columns":["node","cpu %","pods"],"rows":[["mini-01",41,22],["mini-02",12,9]]}
 {"kind":"flow","title":"Write path","edges":["kubectl -> apiserver","apiserver -> etcd: txn","apiserver -> watch cache"]}
@@ -58,7 +60,7 @@ Examples:
     properties: {
       kind: {
         type: "string",
-        enum: ["hbar", "bar", "line", "histogram", "scatter", "heatmap", "stat-row", "table", "flow", "text", "tabs", "report"],
+        enum: ["hbar", "bar", "line", "histogram", "scatter", "heatmap", "image", "stat-row", "table", "flow", "text", "tabs", "report"],
       },
       title: { type: "string", description: "Short title. Also pass it to html_render." },
       unit: { type: "string", description: "Unit for all values, e.g. ms, %, MiB, $. Keep numbers plain." },
@@ -80,7 +82,15 @@ Examples:
       },
       avg: { type: "number", description: "line (one series): moving-average window, e.g. 7." },
       values: { type: "array", description: "histogram: the raw numbers to bin." },
-      file: { type: "string", description: "Absolute path to a .csv/.json file to read rows from instead of pasting them." },
+      file: { type: "string", description: "Absolute path: a .csv/.json file to read rows from, or the picture for kind image." },
+      style: { type: "string", enum: ["photo", "duotone", "pixel", "pixel-duotone"], description: "image: how to draw the picture." },
+      shape: { type: "string", enum: ["rounded", "circle", "square"], description: "image: crop shape (circle for avatars)." },
+      size: { anyOf: [{ type: "string", enum: ["small", "medium", "large", "full"] }, { type: "number" }], description: "image: display width." },
+      pixels: { type: "number", description: "image with style pixel: cells across, 8-160 (default 48)." },
+      alt: { type: "string", description: "image: alt text." },
+      focus: { anyOf: [{ type: "array", items: { type: "number" } }, { type: "string" }], description: "image: [x, y] fractions to keep centered (0-1), or face | top | bottom | left | right." },
+      zoom: { type: "number", description: "image: 1-4, crops in around focus (default 1)." },
+      ring: { anyOf: [{ type: "boolean" }, { type: "string", enum: ["border", "accent"] }], description: "image: thin border inside the edge." },
       column: { type: "string", description: "histogram with file: which column holds the values." },
       xUnit: { type: "string", description: "scatter: unit of x." },
       yUnit: { type: "string", description: "scatter: unit of y." },
@@ -120,6 +130,7 @@ const EXAMPLE: Record<string, string> = {
   bar: `{"kind":"bar","title":"Spend","unit":"$","stack":true,"columns":["month","compute","storage"],"rows":[["Jan",4147,2100],["Feb",4425,2190]]}`,
   histogram: `{"kind":"histogram","title":"Latency","unit":"ms","values":[41,38,52,47,120,44],"marks":["p50","p95"]}`,
   scatter: `{"kind":"scatter","title":"CPU vs p99","xUnit":"%","yUnit":"ms","columns":["node","cpu","p99"],"rows":[["mini-01",41,120],["mini-02",12,64]]}`,
+  image: `{"kind":"image","title":"Avatar","file":"/tmp/avatar.jpg","shape":"circle","style":"pixel","pixels":32}`,
   heatmap: `{"kind":"heatmap","title":"Errors by hour","columns":["day","00h","01h"],"rows":[["Mon",4,2],["Tue",3,2]]}`,
   line: `{"kind":"line","title":"RSS","unit":"MiB","columns":["hour","apiserver","etcd"],"rows":[["0h",210,180],["6h",232,184],["12h",240,190]]}`,
   "stat-row": `{"kind":"stat-row","title":"Gate","rows":[["Conformance","462/462"],["p99",41,"-12%"]]}`,

@@ -1,0 +1,4 @@
+{"kind":"report","title":"On-call profile","blocks":[
+ {"kind":"image","file":"data/sample.png","shape":"circle","size":"small","width":"third"},
+ {"kind":"stat-row","width":"two-thirds","rows":[["Pages this week",4,"-3"],["MTTR","22 min","-19 min"]]},
+ "Sam owns the **apiserver** rotation this week. Escalate after 15 minutes."]}

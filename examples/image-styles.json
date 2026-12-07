@@ -1,0 +1,5 @@
+{"kind":"tabs","title":"Image styles","tabs":[
+ {"label":"Photo","kind":"image","file":"data/sample.png","size":"medium"},
+ {"label":"Duotone","kind":"image","file":"data/sample.png","size":"medium","style":"duotone"},
+ {"label":"Pixel","kind":"image","file":"data/sample.png","size":"medium","style":"pixel","pixels":24},
+ {"label":"Pixel duotone","kind":"image","file":"data/sample.png","size":"medium","style":"pixel-duotone","pixels":32}]}
