@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # the source runs as TypeScript directly, which needs Node 23.6+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: t3-viz-*.tgz
+
+  # the published package ships plain JS; prove it installs and runs on every supported Node
+  install:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install the tarball and build every example
+        run: |
+          pkg="$PWD/$(ls t3-viz-*.tgz)"
+          mkdir -p /tmp/consumer && cd /tmp/consumer
+          npm init -y > /dev/null
+          npm install "$pkg"
+          npx t3-viz --check
+          cd "$GITHUB_WORKSPACE/examples"
+          for f in *.json; do /tmp/consumer/node_modules/.bin/t3-viz "$f" > /dev/null || { echo "failed: $f"; exit 1; }; done
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+            | /tmp/consumer/node_modules/.bin/t3-viz mcp | grep -q '"serverInfo"'

@@ -1,13 +1,43 @@
 {
   "name": "t3-viz",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Spec-to-chart MCP tool so small models can produce quality T3 Code visualizations",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "charts",
+    "visualization",
+    "t3-code",
+    "llm",
+    "agents"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VibeSWE/t3-viz.git"
+  },
+  "homepage": "https://github.com/VibeSWE/t3-viz#readme",
+  "bugs": "https://github.com/VibeSWE/t3-viz/issues",
   "type": "module",
-  "private": true,
-  "engines": { "node": ">=23.6" },
-  "bin": { "t3-viz": "src/cli.ts", "t3-viz-mcp": "src/server.ts" },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "t3-viz": "dist/cli.js",
+    "t3-viz-mcp": "dist/server.js"
+  },
+  "exports": {
+    ".": "./dist/build.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "test": "node --test test/",
+    "build": "node scripts/build-dist.ts",
+    "prepack": "node scripts/build-dist.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
     "mcp": "node src/server.ts",
     "gallery": "node scripts/gallery.ts"
   }

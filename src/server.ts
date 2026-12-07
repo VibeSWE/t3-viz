@@ -2,10 +2,9 @@
 // Minimal MCP stdio server (newline-delimited JSON-RPC 2.0). Zero deps.
 
 import { createInterface } from "node:readline";
-import { build } from "./build.ts";
+import { build, VERSION } from "./build.ts";
 import { errText, INSTRUCTIONS, okText, TOOL } from "./tool.ts";
 
-const VERSION = "0.1.0";
 const SUPPORTED = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
 type Msg = { jsonrpc: "2.0"; id?: string | number | null; method?: string; params?: Record<string, unknown> };
