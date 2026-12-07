@@ -1,0 +1,1 @@
+{"kind":"histogram","title":"LIST latency distribution","unit":"ms","file":"data/latency.csv","column":"ms","marks":["p50","p95","p99",{"label":"SLO","value":250}]}

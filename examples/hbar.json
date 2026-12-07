@@ -1,0 +1,1 @@
+{"kind":"hbar","title":"p99 LIST latency by resource","unit":"ms","highlight":"pods","note":"release build, 3-node VM, 10k objects each","rows":[["configmaps",12.4],["pods",41.2],["leases",3.1],["secrets",9.8],["deployments",18.6],["services",7.2],["endpointslices",22.9]]}

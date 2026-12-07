@@ -1,0 +1,8 @@
+{"kind":"report","title":"Wave 6 soak report","note":"Sample data for demo purposes.","blocks":[
+ {"kind":"text","text":"24h soak on the 3-node VM fleet. **All gates green** except a slow RSS drift on `my-apiserver` (+3.1%), which carries over to the next wave.\n- Conformance held at 462/462 across every 2h run\n- No restarts; p99 LIST latency improved 12% after the watch-cache change"},
+ {"kind":"stat-row","good":"down","rows":[["Conformance","462/462"],["p99 LIST latency",41,"-12%"],["Restarts (24h)",0],["Peak RSS","248 MiB","+3.1%"]]},
+ {"kind":"line","title":"Memory over the soak","width":"two-thirds","unit":"MiB","columns":["hour","apiserver","etcd-shim","kubelet"],"rows":[["0h",210,180,64],["4h",229,183,65],["8h",236,185,66],["12h",240,190,67],["16h",243,191,67],["20h",246,192,68],["24h",248,193,69]]},
+ {"kind":"hbar","title":"Error budget used","width":"third","unit":"%","rows":[["apiserver",18],["scheduler",4],["kubelet",9],["controllers",6]]},
+ {"kind":"table","title":"Fleet","width":"half","highlight":"node-02","columns":["node","cpu %","pods","status"],"rows":[["node-01",41.5,22,"Ready"],["node-02",88.1,61,"Pressure"],["node-03",12,9,"Ready"]]},
+ {"kind":"flow","title":"Gate pipeline","width":"half","direction":"right","nodes":[{"id":"soak 24h","tone":"success"},{"id":"cutover","tone":"warning"}],"edges":["conformance -> soak 24h","backup -> cutover","soak 24h -> cutover: explicit go"]}
+]}

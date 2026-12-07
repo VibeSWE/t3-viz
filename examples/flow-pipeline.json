@@ -1,0 +1,1 @@
+{"kind":"flow","title":"CI pipeline","edges":["push -> doc-lint -> dep-lint -> perf-lint -> clippy -> nextest -> release build -> VM E2E -> merge queue","nextest -> merge queue: skip E2E (docs only)"]}

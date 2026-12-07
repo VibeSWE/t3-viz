@@ -1,0 +1,1 @@
+{"kind":"flow","title":"API write path","nodes":[{"id":"apiserver","tone":"primary"},{"id":"etcd","label":"raft store"}],"edges":["kubectl -> apiserver: SSA","client-go -> apiserver","apiserver -> admission","admission -> apiserver","apiserver -> etcd: txn","etcd -> watch cache: events","watch cache -> controllers","watch cache -> kubelet"]}

@@ -1,0 +1,1 @@
+{"type":"Bar Chart","title":"Build time per crate","data":{"my-apiserver":"212s","my-kubelet":"98s","my-wire":"14 s","my-scheduler-core":"31s","my-mvcc-cacher":"22s","my-cel":"57s","my-authz-eval":"19s"},"note":"Sample data. Spec written the way small models often do: wrong kind name, object map, units inside strings."}

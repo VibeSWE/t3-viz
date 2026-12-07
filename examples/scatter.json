@@ -1,0 +1,3 @@
+{"kind":"scatter","title":"CPU vs p99 latency per node","columns":["node","cpu","p99","zone"],"xUnit":"%","yUnit":"ms",
+ "rows":[["mini-01",41,120,"rack-a"],["mini-02",12,64,"rack-a"],["mini-03",78,310,"rack-b"],["mini-04",55,150,"rack-b"],["mini-05",33,98,"rack-a"],["mini-06",62,190,"rack-b"],["mini-07",24,80,"rack-a"],["mini-08",70,240,"rack-b"],["mini-09",47,520,"rack-a"]],
+ "highlight":"mini-09","note":"mini-09 is the outlier: high latency at moderate CPU."}

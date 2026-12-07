@@ -1,0 +1,14 @@
+{"kind":"report","title":"API latency explorer","note":"Sample data for demo purposes.","blocks":[
+ {"kind":"tabs","title":"Latency by resource","tabs":[
+  {"label":"p99","kind":"hbar","unit":"ms","highlight":"pods","rows":[["pods",41.2],["configmaps",12.4],["leases",3.1],["secrets",9.8],["deployments",18.6],["services",7.2],["endpointslices",22.9]]},
+  {"label":"p50","kind":"hbar","unit":"ms","rows":[["pods",8.1],["configmaps",2.9],["leases",0.8],["secrets",2.2],["deployments",4.0],["services",1.7],["endpointslices",5.3]]},
+  {"label":"Over time","kind":"line","unit":"ms","columns":["hour","pods","deployments","endpointslices"],"rows":[["00:00",38,17,21],["02:00",39,17,22],["04:00",36,16,20],["06:00",44,19,24],["08:00",52,23,27],["10:00",49,22,26],["12:00",47,20,25],["14:00",45,19,24],["16:00",43,19,23],["18:00",40,18,22],["20:00",39,18,22],["22:00",41,19,23]]}
+ ]},
+ {"kind":"line","title":"Requests/s by verb (click the legend to toggle series)","columns":["min","GET","LIST","WATCH","PATCH"],"rows":[["0",1200,310,95,140],["5",1350,330,96,150],["10",1420,360,97,210],["15",1380,350,97,180],["20",1500,390,98,160],["25",1610,420,99,170],["30",1580,400,99,190],["35",1550,395,100,175],["40",1640,430,101,185],["45",1700,445,101,200]]},
+ {"kind":"table","title":"Slowest requests (click a header to sort, type to filter)","search":true,"columns":["verb","resource","namespace","latency ms","code","node"],"rows":[
+  ["LIST","pods","kube-system",412,200,"node-02"],["PATCH","deployments","default",188,200,"node-01"],["LIST","events","default",351,200,"node-02"],
+  ["WATCH","endpointslices","kube-system",95,200,"node-03"],["GET","secrets","default",61,200,"node-01"],["LIST","configmaps","monitoring",143,200,"node-03"],
+  ["APPLY","deployments","shop",233,409,"node-02"],["DELETE","pods","shop",77,200,"node-01"],["LIST","nodes","",58,200,"node-03"],
+  ["PATCH","leases","kube-node-lease",12,200,"node-02"],["CREATE","pods","batch",204,201,"node-01"],["LIST","pods","batch",389,200,"node-03"],
+  ["GET","configmaps","kube-system",9,200,"node-02"],["UPDATE","statefulsets","db",298,200,"node-01"]]}
+]}

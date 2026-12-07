@@ -1,0 +1,1 @@
+{"kind":"timeseries","title":"Requests/s","labels":["10:00","10:05","10:10","10:15","10:20"],"datasets":[{"label":"GET","data":[1200,1350,"1,420",1380,1500]},{"label":"WATCH","data":[300,310,305,null,330]}]}

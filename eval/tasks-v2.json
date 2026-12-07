@@ -1,0 +1,46 @@
+[
+ {
+  "id": "N1",
+  "ask": "Make a pie chart of our developer survey: favorite editor. VS Code 412, Neovim 198, JetBrains 176, Zed 88, Emacs 61, Helix 34, Other 29."
+ },
+ {
+  "id": "N2",
+  "ask": "Show where I'm over or under budget this month (positive = over budget, in dollars): Rent 0, Groceries -45.20, Dining +120.50, Transport -12, Utilities +8.75, Subscriptions +31.99, Travel -210."
+ },
+ {
+  "id": "N3",
+  "ask": "Plot daily active users for November from this CSV:\ndate,web,mobile\n2026-11-01,4200,2810\n2026-11-02,4395,2861\n2026-11-03,4560,2892\n2026-11-04,4672,2905\n2026-11-05,4715,2906\n2026-11-06,4428,3241\n2026-11-07,4343,3237\n2026-11-08,4482,2901\n2026-11-09,4354,2918\n2026-11-10,4250,2954\n2026-11-11,4195,3011\n2026-11-12,4206,3089\n2026-11-13,4027,3527\n2026-11-14,4171,3642\n2026-11-15,4616,3427\n2026-11-16,4815,3556\n2026-11-17,4997,3683\n2026-11-18,5135,3800\n2026-11-19,5210,3903\n2026-11-20,4954,4326\n2026-11-21,4893,4387\n2026-11-22,5045,4087\n2026-11-23,4917,4108\n2026-11-24,4798,4114\n2026-11-25,4718,4111\n2026-11-26,4698,4106\n2026-11-27,4488,4445\n2026-11-28,4605,4455\n2026-11-29,5035,4142\n2026-11-30,5231,4189"
+ },
+ {
+  "id": "N4",
+  "ask": "Build a marathon training page. Weekly distance (km) for weeks 1-12: 32, 38, 41, 35, 46, 52, 49, 41, 58, 63, 55, 40. Long run (km) per week: 12, 14, 16, 13, 19, 22, 21, 16, 26, 30, 32, 18. Current stats: longest run 32 km, weekly average 45.8 km, average pace 5:12 /km (was 5:31 /km 12 weeks ago), resting heart rate 52 bpm (was 58)."
+ },
+ {
+  "id": "N5",
+  "ask": "Draw the order lifecycle as a state diagram. An order is created, then paid, packed, shipped, delivered. From paid it can be refunded. From shipped it can be returned, and a returned order gets refunded. If payment fails, the order goes to payment_failed and then back to created for a retry. Show refunded as a bad outcome and delivered as a good one."
+ },
+ {
+  "id": "N6",
+  "ask": "Here is our server inventory. I need to spot the most expensive servers and filter by region:\n[{\"name\": \"srv-01\", \"region\": \"us-east\", \"cpu_pct\": 5, \"mem_gb\": 4, \"cost_usd_month\": 50.5, \"status\": \"running\"}, {\"name\": \"srv-02\", \"region\": \"us-west\", \"cpu_pct\": 42, \"mem_gb\": 8, \"cost_usd_month\": 129.8, \"status\": \"running\"}, {\"name\": \"srv-03\", \"region\": \"eu-central\", \"cpu_pct\": 79, \"mem_gb\": 16, \"cost_usd_month\": 295.1, \"status\": \"running\"}, {\"name\": \"srv-04\", \"region\": \"ap-south\", \"cpu_pct\": 23, \"mem_gb\": 32, \"cost_usd_month\": 388.7, \"status\": \"degraded\"}, {\"name\": \"srv-05\", \"region\": \"us-east\", \"cpu_pct\": 60, \"mem_gb\": 64, \"cost_usd_month\": 790.0, \"status\": \"running\"}, {\"name\": \"srv-06\", \"region\": \"us-west\", \"cpu_pct\": 97, \"mem_gb\": 4, \"cost_usd_month\": 133.3, \"status\": \"running\"}, {\"name\": \"srv-07\", \"region\": \"eu-central\", \"cpu_pct\": 41, \"mem_gb\": 8, \"cost_usd_month\": 168.9, \"status\": \"running\"}, {\"name\": \"srv-08\", \"region\": \"ap-south\", \"cpu_pct\": 78, \"mem_gb\": 16, \"cost_usd_month\": 254.2, \"status\": \"running\"}, {\"name\": \"srv-09\", \"region\": \"us-east\", \"cpu_pct\": 22, \"mem_gb\": 32, \"cost_usd_month\": 387.8, \"status\": \"running\"}, {\"name\": \"srv-10\", \"region\": \"us-west\", \"cpu_pct\": 59, \"mem_gb\": 64, \"cost_usd_month\": 789.1, \"status\": \"stopped\"}, {\"name\": \"srv-11\", \"region\": \"eu-central\", \"cpu_pct\": 96, \"mem_gb\": 4, \"cost_usd_month\": 172.4, \"status\": \"running\"}, {\"name\": \"srv-12\", \"region\": \"ap-south\", \"cpu_pct\": 40, \"mem_gb\": 8, \"cost_usd_month\": 128.0, \"status\": \"running\"}, {\"name\": \"srv-13\", \"region\": \"us-east\", \"cpu_pct\": 77, \"mem_gb\": 16, \"cost_usd_month\": 253.3, \"status\": \"running\"}, {\"name\": \"srv-14\", \"region\": \"us-west\", \"cpu_pct\": 21, \"mem_gb\": 32, \"cost_usd_month\": 386.9, \"status\": \"running\"}, {\"name\": \"srv-15\", \"region\": \"eu-central\", \"cpu_pct\": 58, \"mem_gb\": 64, \"cost_usd_month\": 828.2, \"status\": \"degraded\"}, {\"name\": \"srv-16\", \"region\": \"ap-south\", \"cpu_pct\": 95, \"mem_gb\": 4, \"cost_usd_month\": 131.5, \"status\": \"running\"}, {\"name\": \"srv-17\", \"region\": \"us-east\", \"cpu_pct\": 39, \"mem_gb\": 8, \"cost_usd_month\": 127.1, \"status\": \"running\"}, {\"name\": \"srv-18\", \"region\": \"us-west\", \"cpu_pct\": 76, \"mem_gb\": 16, \"cost_usd_month\": 252.4, \"status\": \"running\"}, {\"name\": \"srv-19\", \"region\": \"eu-central\", \"cpu_pct\": 20, \"mem_gb\": 32, \"cost_usd_month\": 426.0, \"status\": \"running\"}, {\"name\": \"srv-20\", \"region\": \"ap-south\", \"cpu_pct\": 57, \"mem_gb\": 64, \"cost_usd_month\": 787.3, \"status\": \"running\"}, {\"name\": \"srv-21\", \"region\": \"us-east\", \"cpu_pct\": 94, \"mem_gb\": 4, \"cost_usd_month\": 130.6, \"status\": \"running\"}, {\"name\": \"srv-22\", \"region\": \"us-west\", \"cpu_pct\": 38, \"mem_gb\": 8, \"cost_usd_month\": 126.2, \"status\": \"running\"}]"
+ },
+ {
+  "id": "N7",
+  "ask": "How did request latency change after Tuesday's deploy? Before: p50 120ms, p95 340ms, p99 810ms. After: p50 95ms, p95 300ms, p99 1.2s."
+ },
+ {
+  "id": "N8",
+  "ask": "Coffee shop sales in units per quarter. Espresso: Q1 1200, Q2 1350, Q3 1280, Q4 1500. Latte: Q1 2100, Q2 2300, Q3 2650, Q4 3100. Cold brew: Q1 400, Q2 950, Q3 1400, Q4 700. Matcha: Q1 150, Q2 220, Q3 310, Q4 450. Which product is growing fastest?"
+ },
+ {
+  "id": "N9",
+  "ask": "Our CI pipeline is slow. Job durations from the last run: lint 45s, unit tests 6m12s, integration tests 14m3s, build 3m50s, e2e 22m40s, deploy 1m5s. Show where the time goes."
+ },
+ {
+  "id": "N10",
+  "ask": "Show the relationship between price and rating for these products as a scatter plot: Kettle $29 4.1, Toaster $45 4.4, Blender $89 4.6, Mixer $249 4.8, Grinder $35 3.9, Air fryer $119 4.5, Juicer $159 4.0, Rice cooker $59 4.7, Waffle iron $39 3.8, Espresso machine $399 4.3."
+ },
+ {
+  "id": "N11",
+  "ask": "Weekly ops review page for leadership: a two-sentence summary (incidents down week over week; one SEV1 caused by an expired TLS cert), headline numbers (incidents 7, down from 12; MTTR 38 min, down from 61; uptime 99.95%, was 99.81%; pages to on-call 23, was 31), incidents by severity this week vs last week (SEV1 1 vs 0, SEV2 2 vs 5, SEV3 4 vs 7), an on-call load table (Ana 9 pages / 3.5h, Ben 6 pages / 2h, Chen 8 pages / 4.25h), and the escalation flow: L1 on-call -> L2 on-call -> incident commander, L2 on-call -> vendor support, incident commander -> status page."
+ }
+]

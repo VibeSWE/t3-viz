@@ -1,0 +1,1 @@
+{"kind":"table","title":"Test fleet","highlight":"node-02","columns":["node","cpu %","mem GiB","pods","status"],"rows":[["node-01",41.5,12.2,22,"Ready"],["node-02",88.1,28.9,61,"Pressure"],["node-03",12,6.4,9,"Ready"]]}

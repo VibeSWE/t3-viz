@@ -1,0 +1,1 @@
+{"type":"bar chart","title":"Crate build time","data":{"my-apiserver":"212s","my-kubelet":"98s","my-wire":"14s","my-scheduler-core":"31s","my-mvcc-cacher":"22s","my-cel":"57s"}}

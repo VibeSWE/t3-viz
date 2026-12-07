@@ -1,0 +1,1 @@
+{"kind":"hbar","title":"fork vs upstream (p50 / p99)","unit":"ms","columns":["resource","fork p99","upstream p99"],"rows":[["pods",41,63],["configmaps",12,19],["leases",3,4.5],["secrets",9.8,15]]}

@@ -1,0 +1,1 @@
+{"kind":"stat-row","title":"Release gate","good":"down","rows":[["Conformance","462/462"],["p99 latency",41,"-12%"],["Restarts (24h)",0,"0"],["Peak RSS","248 MiB","+3.1%"]]}

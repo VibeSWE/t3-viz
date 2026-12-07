@@ -1,0 +1,14 @@
+{
+  "name": "t3-viz",
+  "version": "0.1.0",
+  "description": "Spec-to-chart MCP tool so small models can produce quality T3 Code visualizations",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=23.6" },
+  "bin": { "t3-viz": "src/cli.ts", "t3-viz-mcp": "src/server.ts" },
+  "scripts": {
+    "test": "node --test test/",
+    "mcp": "node src/server.ts",
+    "gallery": "node scripts/gallery.ts"
+  }
+}

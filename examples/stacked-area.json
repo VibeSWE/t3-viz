@@ -1,0 +1,2 @@
+{"kind":"stacked-area","title":"Memory by component during soak","unit":"MiB","columns":["hour","apiserver","etcd","scheduler","controller-mgr"],
+ "rows":[["0h",210,180,40,60],["2h",222,182,41,63],["4h",230,185,41,64],["6h",232,184,42,66],["8h",236,188,42,66],["10h",238,190,43,67],["12h",240,190,43,68]]}
