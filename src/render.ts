@@ -4,6 +4,7 @@
 import { renderBar, renderHbar, renderLine, renderStats, renderTable, type Rendered } from "./charts.ts";
 import { renderColumns, renderHeatmap, renderHistogram, renderScatter } from "./charts2.ts";
 import { renderFlow } from "./flow.ts";
+import { renderImage } from "./image.ts";
 import { esc, textWidth } from "./format.ts";
 import type { Model, ReportModel, TabsModel, TextModel } from "./spec.ts";
 
@@ -34,6 +35,8 @@ function renderModel(m: Model, ctx: RCtx, w: number): Rendered {
       return renderHbar(m);
     case "bar":
       return m.series.length > 1 || m.stack !== "none" || m.marks.length ? renderColumns(m, w) : renderBar(m);
+    case "image":
+      return renderImage(m, w);
     case "histogram":
       return renderHistogram(m, w);
     case "scatter":

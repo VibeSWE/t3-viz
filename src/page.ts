@@ -168,17 +168,26 @@ html,body{margin:0}
 .tv-hk>i{display:block;width:140px;height:8px;border-radius:4px}
 .tv-hks{background:linear-gradient(to right,color-mix(in srgb,var(--chart-1) 8%,var(--tv-bg,var(--background))),var(--chart-1))}
 .tv-hkd{background:linear-gradient(to right,var(--chart-2),color-mix(in srgb,var(--chart-2) 8%,var(--tv-bg,var(--background))),color-mix(in srgb,var(--chart-1) 8%,var(--tv-bg,var(--background))),var(--chart-1))}
+.tv-img{position:relative;margin:0;max-width:100%;overflow:hidden;border-radius:var(--radius);background:var(--muted)}
+.tv-img.tv-sq{border-radius:0}.tv-img.tv-circ{border-radius:50%}
+.tv-img img,.tv-img canvas{display:block;width:100%;height:100%;object-fit:cover}
+.tv-img canvas{position:absolute;inset:0;display:none;image-rendering:pixelated}
+.tv-img.tv-pxon canvas{display:block}.tv-img.tv-pxon img{visibility:hidden}
+.tv-img img.tv-imf{position:absolute;max-width:none;object-fit:fill}
+.tv-ring::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--rc);pointer-events:none}
+.tv-duo{background:var(--chart-1)}
+.tv-duo img,.tv-duo canvas{filter:grayscale(1) contrast(1.08);mix-blend-mode:luminosity}
 .tv-el{font-size:11px;fill:var(--muted-foreground);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--tv-bg,var(--background));stroke-width:4px;stroke-linejoin:round}
 `
   .trim()
   .replace(/\n/g, "");
 
 /** Fixed, tested runtime for sortable/filterable tables. The model never writes JS. */
-export const RUNTIME = `(()=>{for(const t of document.querySelectorAll(".tv-t[data-sort]")){const b=t.tBodies[0],hs=[...t.querySelectorAll("th")];hs.forEach((th,j)=>{const go=()=>{const d=th.dataset.dir==="asc"?"desc":"asc";for(const h of hs){delete h.dataset.dir;h.removeAttribute("aria-sort")}th.dataset.dir=d;th.setAttribute("aria-sort",d==="asc"?"ascending":"descending");const k=r=>{const c=r.cells[j];return c&&c.dataset.n!==undefined?+c.dataset.n:(c?c.textContent:"")};const rows=[...b.rows].sort((x,y)=>{const a=k(x),z=k(y);const v=typeof a==="number"&&typeof z==="number"?a-z:String(a).localeCompare(String(z),undefined,{numeric:true});return d==="asc"?v:-v});for(const r of rows)b.appendChild(r)};th.addEventListener("click",go);th.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})}for(const q of document.querySelectorAll(".tv-q")){const box=q.closest(".tv-qbar").nextElementSibling,t=box&&box.querySelector(".tv-t"),n=q.parentElement.querySelector(".tv-qn");if(!t)continue;q.addEventListener("input",()=>{const s=q.value.trim().toLowerCase();let k=0;for(const r of t.tBodies[0].rows){const hit=!s||r.textContent.toLowerCase().includes(s);r.hidden=!hit;k+=hit}n.textContent=s?k+" of "+t.tBodies[0].rows.length:""})}})();`;
+export const RUNTIME = `(()=>{for(const f of document.querySelectorAll(".tv-px")){const im=f.querySelector("img"),cv=f.querySelector("canvas");if(!im||!cv)continue;const go=()=>{const iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!ih)return;const ar=+f.dataset.ar||iw/ih,n=+f.dataset.px||48;cv.width=n;cv.height=Math.max(1,Math.round(n/ar));let sw=iw,sh=ih;if(iw/ih>ar)sw=ih*ar;else sh=iw/ar;let sx=(iw-sw)/2,sy=(ih-sh)/2;const cr=(f.dataset.crop||"").split(",").map(Number);if(cr.length===4&&cr.every(isFinite)){sx=cr[0]*iw;sy=cr[1]*ih;sw=cr[2]*iw;sh=cr[3]*ih}const x=cv.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);f.classList.add("tv-pxon")};im.complete?go():im.addEventListener("load",go)}for(const t of document.querySelectorAll(".tv-t[data-sort]")){const b=t.tBodies[0],hs=[...t.querySelectorAll("th")];hs.forEach((th,j)=>{const go=()=>{const d=th.dataset.dir==="asc"?"desc":"asc";for(const h of hs){delete h.dataset.dir;h.removeAttribute("aria-sort")}th.dataset.dir=d;th.setAttribute("aria-sort",d==="asc"?"ascending":"descending");const k=r=>{const c=r.cells[j];return c&&c.dataset.n!==undefined?+c.dataset.n:(c?c.textContent:"")};const rows=[...b.rows].sort((x,y)=>{const a=k(x),z=k(y);const v=typeof a==="number"&&typeof z==="number"?a-z:String(a).localeCompare(String(z),undefined,{numeric:true});return d==="asc"?v:-v});for(const r of rows)b.appendChild(r)};th.addEventListener("click",go);th.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})}for(const q of document.querySelectorAll(".tv-q")){const box=q.closest(".tv-qbar").nextElementSibling,t=box&&box.querySelector(".tv-t"),n=q.parentElement.querySelector(".tv-qn");if(!t)continue;q.addEventListener("input",()=>{const s=q.value.trim().toLowerCase();let k=0;for(const r of t.tBodies[0].rows){const hit=!s||r.textContent.toLowerCase().includes(s);r.hidden=!hit;k+=hit}n.textContent=s?k+" of "+t.tBodies[0].rows.length:""})}})();`;
 
 /** Wrap a rendered body into a standalone page for html_render. */
 export function page(title: string, body: string): string {
-  const needsJs = body.includes("data-sort") || body.includes("tv-q");
+  const needsJs = body.includes("data-sort") || body.includes("tv-q") || body.includes("tv-px");
   return (
     `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
     `<title>${esc(title)}</title><style>${CSS}</style></head><body>` +

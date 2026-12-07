@@ -1,0 +1,66 @@
+[
+ {
+  "id": "D1",
+  "ask": "Storage used per tenant (GiB) over the last 6 weeks. I want to see total growth and which tenants drive it.\nW1: acme 820, globex 610, initech 240, umbrella 180, hooli 520, stark 90, wayne 60, wonka 35\nW2: acme 845, globex 665, initech 242, umbrella 184, hooli 520, stark 94, wayne 61, wonka 37\nW3: acme 870, globex 725, initech 245, umbrella 187, hooli 520, stark 97, wayne 61, wonka 39\nW4: acme 896, globex 790, initech 247, umbrella 191, hooli 520, stark 101, wayne 62, wonka 41\nW5: acme 923, globex 861, initech 250, umbrella 195, hooli 520, stark 105, wayne 62, wonka 43\nW6: acme 951, globex 939, initech 252, umbrella 199, hooli 520, stark 109, wayne 63, wonka 45"
+ },
+ {
+  "id": "I1",
+  "ask": "Make a small on-call card for Sam: their avatar is eval/img/avatar.png, and show their stats this week: 4 pages (down from 7) and mean time to recover 22 min (was 41)."
+ },
+ {
+  "id": "D2",
+  "ask": "What does the request mix (share of each verb) look like on each API server instance? Is any instance unusual?\napi-0: GET 5619, LIST 1028, WATCH 425, PATCH 479, CREATE 120\napi-1: GET 4003, LIST 1257, WATCH 542, PATCH 477, CREATE 76\napi-2: GET 5771, LIST 6948, WATCH 958, PATCH 144, CREATE 201\napi-3: GET 4728, LIST 865, WATCH 430, PATCH 147, CREATE 105"
+ },
+ {
+  "id": "D3",
+  "ask": "CI build time in seconds before and after enabling the remote cache: web 412s -> 188s; api 305s -> 121s; worker 188s -> 96s; cli 72s -> 61s; docs 40s -> 38s. Show the improvement per project."
+ },
+ {
+  "id": "I2",
+  "ask": "Make a retro pixel-art version of our logo at eval/img/logo.svg that fits our app's theme colors."
+ },
+ {
+  "id": "D4",
+  "ask": "The file eval/data/pod-startup.csv has 1,500 pod startup times (column startup_seconds). Show the distribution, where p50, p90 and p99 fall, and our 10 s SLO."
+ },
+ {
+  "id": "D5",
+  "ask": "Durations of the last 60 nightly backup jobs: 9m21s, 3m37s, 2m59s, 3m13s, 1m52s, 1m50s, 2m17s, 3m16s, 3m12s, 2m01s, 2m43s, 2m48s, 3m40s, 8m20s, 1m52s, 2m24s, 2m47s, 2m35s, 2m50s, 2m36s, 2m12s, 2m39s, 1m59s, 1m40s, 2m29s, 3m04s, 9m56s, 2m56s, 3m19s, 3m13s, 2m42s, 2m55s, 2m15s, 2m41s, 2m57s, 2m03s, 1m47s, 2m04s, 1m59s, 8m14s, 2m18s, 4m26s, 2m50s, 2m09s, 2m59s, 3m38s, 1m17s, 1m34s, 3m13s, 3m04s, 2m52s, 2m30s, 9m34s, 3m15s, 1m57s, 1m05s, 3m29s, 2m16s, 1m27s, 2m35s. How are they distributed? Are there slow outliers?"
+ },
+ {
+  "id": "D6",
+  "ask": "Memory vs request rate for our 20 services. Is memory driven by load? Which services look off?\npay-svc-1 (payments): 1313 rps, 521 MiB\nsea-svc-2 (search): 1463 rps, 700 MiB\npla-svc-3 (platform): 1432 rps, 580 MiB\npay-svc-4 (payments): 306 rps, 258 MiB\nsea-svc-5 (search): 326 rps, 263 MiB\npla-svc-6 (platform): 82 rps, 151 MiB\npay-svc-7 (payments): 1475 rps, 752 MiB\nsea-svc-8 (search): 478 rps, 1165 MiB\npla-svc-9 (platform): 1035 rps, 430 MiB\npay-svc-10 (payments): 942 rps, 379 MiB\nsea-svc-11 (search): 1774 rps, 666 MiB\npla-svc-12 (platform): 440 rps, 198 MiB\npay-svc-13 (payments): 226 rps, 178 MiB\nsea-svc-14 (search): 1900 rps, 150 MiB\npla-svc-15 (platform): 914 rps, 475 MiB\npay-svc-16 (payments): 362 rps, 251 MiB\nsea-svc-17 (search): 1563 rps, 621 MiB\npla-svc-18 (platform): 1015 rps, 327 MiB\npay-svc-19 (payments): 90 rps, 202 MiB\nsea-svc-20 (search): 462 rps, 220 MiB"
+ },
+ {
+  "id": "I3",
+  "ask": "Here's a screenshot of the old dashboard at eval/img/screenshot.png. Show it above a chart of this week's error counts so people can compare: Mon 41, Tue 38, Wed 52, Thu 47, Fri 120, Sat 12, Sun 9."
+ },
+ {
+  "id": "D7",
+  "ask": "p99 latency (ms) for each endpoint in each region. Where are the hot spots?\n/login: us-east 106, us-west 165, eu-west 102, ap-south 241, sa-east 158\n/search: us-east 149, us-west 96, eu-west 130, ap-south 156, sa-east 120\n/cart: us-east 108, us-west 27, eu-west 144, ap-south 226, sa-east 79\n/checkout: us-east 116, us-west 169, eu-west 98, ap-south 238, sa-east 106\n/orders: us-east 124, us-west 121, eu-west 91, ap-south 189, sa-east 115\n/profile: us-east 155, us-west 129, eu-west 112, ap-south 169, sa-east 94\n/catalog: us-east 94, us-west 128, eu-west 141, ap-south 277, sa-east 93\n/recommend: us-east 200, us-west 138, eu-west 189, ap-south 281, sa-east 109"
+ },
+ {
+  "id": "D8",
+  "ask": "Queue depth sampled every 10 minutes over 12 hours (00:00 to 11:50). We deployed at 03:20, had an incident from 07:00 to 08:10, and our alert threshold is 5000. Show the queue with those events.\n00:00 1289, 00:10 1150, 00:20 1266, 00:30 1347, 00:40 1391, 00:50 1392, 01:00 1476, 01:10 1342, 01:20 1388, 01:30 1446, 01:40 1362, 01:50 1578, 02:00 1407, 02:10 1435, 02:20 1451, 02:30 1428, 02:40 1594, 02:50 1385, 03:00 1534, 03:10 1559, 03:20 1843, 03:30 1786, 03:40 1749, 03:50 1900, 04:00 1611, 04:10 1565, 04:20 1308, 04:30 1225, 04:40 1241, 04:50 1107, 05:00 1082, 05:10 1218, 05:20 946, 05:30 932, 05:40 1044, 05:50 1067, 06:00 881, 06:10 919, 06:20 847, 06:30 1059, 06:40 875, 06:50 1003, 07:00 1533, 07:10 2225, 07:20 2886, 07:30 3386, 07:40 4309, 07:50 4825, 08:00 5434, 08:10 6290, 08:20 3604, 08:30 2702, 08:40 2029, 08:50 1169, 09:00 1023, 09:10 1053, 09:20 1084, 09:30 1352, 09:40 1119, 09:50 1389, 10:00 1215, 10:10 1277, 10:20 1280, 10:30 1352, 10:40 1455, 10:50 1372, 11:00 1459, 11:10 1551, 11:20 1595, 11:30 1599, 11:40 1399, 11:50 1427"
+ },
+ {
+  "id": "D9",
+  "ask": "Top 5 slowest endpoints by p99 this week: /export 2.4s, /report 1.8s, /search 640ms, /checkout 410ms, /login 190ms."
+ },
+ {
+  "id": "I4",
+  "ask": "Draw a picture of our request path: browser goes to the CDN, then the load balancer, then the API, which reads from Redis and writes to Postgres."
+ },
+ {
+  "id": "D10",
+  "ask": "Weekly status: uptime 99.98% (target 99.95%), 3 incidents (down from 5), mean time to recover 22 min (was 41). Daily request volume in millions Mon-Sun: 4.1, 4.3, 4.4, 4.2, 4.6, 2.9, 2.7. Make a small status page."
+ },
+ {
+  "id": "D11",
+  "ask": "CPU cores used per namespace across the cluster over the last 24h. Show how total usage and its composition change through the day.\n00:00 kube-system 4.6, monitoring 6.3, payments 4.1, search 5.4, batch 2.4\n02:00 kube-system 4.4, monitoring 6.8, payments 5.0, search 4.8, batch 18\n04:00 kube-system 4.3, monitoring 6.5, payments 7.1, search 4.9, batch 18\n06:00 kube-system 4.8, monitoring 6.4, payments 10.7, search 6.2, batch 2.8\n08:00 kube-system 4.4, monitoring 6.2, payments 13.8, search 8.4, batch 2.4\n10:00 kube-system 4.5, monitoring 6.9, payments 16.0, search 10.4, batch 2.0\n12:00 kube-system 4.1, monitoring 6.0, payments 16.8, search 12.4, batch 2.1\n14:00 kube-system 4.3, monitoring 7.0, payments 15.4, search 12.1, batch 2.8\n16:00 kube-system 4.7, monitoring 6.6, payments 13.9, search 11.5, batch 2.6\n18:00 kube-system 4.7, monitoring 6.7, payments 10.5, search 10.3, batch 2.4\n20:00 kube-system 4.7, monitoring 6.6, payments 7.3, search 8.7, batch 2.9\n22:00 kube-system 4.0, monitoring 6.3, payments 5.3, search 6.9, batch 2.7"
+ },
+ {
+  "id": "D12",
+  "ask": "Requests by HTTP version per month in 2026. I care about how the share of each version shifts, not the volume.\nJan: HTTP/1.1 432k, HTTP/2 594k, HTTP/3 54k requests\nFeb: HTTP/1.1 344k, HTTP/2 520k, HTTP/3 65k requests\nMar: HTTP/1.1 376k, HTTP/2 649k, HTTP/3 114k requests\nApr: HTTP/1.1 357k, HTTP/2 690k, HTTP/3 142k requests\nMay: HTTP/1.1 309k, HTTP/2 702k, HTTP/3 178k requests\nJun: HTTP/1.1 248k, HTTP/2 648k, HTTP/3 183k requests\nJul: HTTP/1.1 193k, HTTP/2 622k, HTTP/3 204k requests\nAug: HTTP/1.1 168k, HTTP/2 651k, HTTP/3 231k requests\nSep: HTTP/1.1 110k, HTTP/2 579k, HTTP/3 230k requests\nOct: HTTP/1.1 89k, HTTP/2 633k, HTTP/3 267k requests\nNov: HTTP/1.1 42k, HTTP/2 552k, HTTP/3 255k requests\nDec: HTTP/1.1 16k, HTTP/2 541k, HTTP/3 262k requests"
+ }
+]

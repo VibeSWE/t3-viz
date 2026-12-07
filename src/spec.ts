@@ -5,6 +5,7 @@
 import { readFileSync, statSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 import { fmt, fmtNum, tickLabel, withUnit } from "./format.ts";
+import { type ImageModel, normImage } from "./image.ts";
 
 export const KINDS = [
   "hbar",
@@ -13,6 +14,7 @@ export const KINDS = [
   "histogram",
   "scatter",
   "heatmap",
+  "image",
   "stat-row",
   "table",
   "flow",
@@ -159,6 +161,7 @@ export interface ReportModel extends Base {
   blocks: { model: Model; span: number }[];
 }
 export type Model =
+  | ImageModel
   | ChartModel
   | HistModel
   | ScatterModel
@@ -212,6 +215,14 @@ const KIND_ALIASES: Record<string, Kind> = {
   xy: "scatter",
   bubble: "scatter",
   correlation: "scatter",
+  picture: "image",
+  photo: "image",
+  img: "image",
+  avatar: "image",
+  logo: "image",
+  screenshot: "image",
+  "pixel-art": "image",
+  pixelart: "image",
   "heat-map": "heatmap",
   matrix: "heatmap",
   "calendar-heatmap": "heatmap",
@@ -1580,6 +1591,8 @@ function normAny(r0: Raw, depth: number): { model: Model | null; c: Ctx } {
   if (typeof kindRaw === "string") {
     const k = kindRaw.trim().toLowerCase().replace(/[\s_]+/g, "-");
     kind = (KINDS as readonly string[]).includes(k) ? (k as Kind) : (KIND_ALIASES[k] ?? null);
+    if (kind === "image" && k === "avatar" && r.shape === undefined) r = { ...r, shape: "circle" };
+    if (kind === "image" && (k === "pixel-art" || k === "pixelart") && r.style === undefined) r = { ...r, style: "pixel" };
     if (kind && STACK_ALIASES[k] && r.stack === undefined && r.stacked === undefined) {
       r = { ...r, stack: STACK_ALIASES[k] };
     }
@@ -1597,7 +1610,9 @@ function normAny(r0: Raw, depth: number): { model: Model | null; c: Ctx } {
       return { model: null, c };
     }
   } else if (kindRaw === undefined) {
-    if (r.edges || r.links) kind = "flow";
+    const f = r.file ?? r.image ?? r.src ?? r.path;
+    if (typeof f === "string" && /\.(png|jpe?g|gif|webp|svg)$/i.test(f.trim())) kind = "image";
+    else if (r.edges || r.links) kind = "flow";
     else if (r.blocks || r.sections) kind = "report";
     else if (r.tabs) kind = "tabs";
     else if (typeof r.text === "string") kind = "text";
@@ -1613,12 +1628,12 @@ function normAny(r0: Raw, depth: number): { model: Model | null; c: Ctx } {
 
   let title = str(r.title) ?? str(r.name) ?? "";
   if (!title && depth === 0) {
-    title = { flow: "Diagram", "stat-row": "Summary", table: "Table", report: "Report", text: "Notes" }[kind as string] ?? "Chart";
+    title = { image: "Image", flow: "Diagram", "stat-row": "Summary", table: "Table", report: "Report", text: "Notes" }[kind as string] ?? "Chart";
     c.warn(`no "title"; used "${title}". Add a short title.`);
   }
   const base: Base = { title, note: str(r.note) ?? str(r.subtitle) ?? str(r.caption) ?? "" };
 
-  if (kind !== "tabs" && kind !== "report" && kind !== "flow" && kind !== "text") r = withFile(r, c);
+  if (kind !== "tabs" && kind !== "report" && kind !== "flow" && kind !== "text" && kind !== "image") r = withFile(r, c);
   if (c.errors.length) return { model: null, c };
   let model: Model | null;
   switch (kind) {
@@ -1626,6 +1641,9 @@ function normAny(r0: Raw, depth: number): { model: Model | null; c: Ctx } {
     case "bar":
     case "line":
       model = normChart(kind, r, c, base);
+      break;
+    case "image":
+      model = normImage(r, c, base, BASE_DIR);
       break;
     case "histogram":
       model = normHist(r, c, base);

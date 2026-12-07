@@ -37,6 +37,7 @@ node src/cli.ts spec.json        # "Built line. Now call html_render with {...}"
 | `histogram` | distribution of raw values (the tool bins them) | `values: [41, 38, …]` or `file` + `column` |
 | `scatter` | relationship between two numbers | `rows: [[label, x, y, group?], …]` |
 | `heatmap` | a grid (day × hour, endpoint × region) or many series | `columns: [row, c1, c2…]`, `rows`, or `[row, col, v]` triples |
+| `image` | a local photo, avatar, logo or screenshot; `photo`, `duotone` (theme-tinted) or `pixel` style | `file: "avatar.png"`, `style`, `shape: circle`, `size`, `focus: "face"`, `zoom`, `ring` |
 | `stat-row` | 1–6 headline numbers | `rows: [[label, value, change?], …]` |
 | `table` | exact values; sortable, filterable | `columns`, `rows` |
 | `flow` | architecture or pipeline diagrams | `edges: ["a -> b", "b -> c: label"]` |
@@ -54,6 +55,11 @@ Options on `hbar` / `bar` / `line`:
 - `"avg": 7` adds a moving average to a one-series line.
 - `"file": "/abs/data.csv"` (or `.json`) reads rows from disk, so large data
   never passes through the model's context.
+
+Options on `image`: `"focus": [0.5, 0.3]` (or `"face"`, `"top"`) keeps that
+point in frame, `"zoom": 1.5` crops closer around it, and `"ring": true` draws a
+thin theme-colored border. The picture is embedded as a data URI; remote URLs
+are refused with a download hint.
 
 The full tool description the model sees is in
 [`eval/tool-description.txt`](eval/tool-description.txt).
@@ -99,7 +105,15 @@ CLI, with fresh context:
 | 2 | 11 held-out (`tasks-v2.json`) | 22/22 |
 | 3 | 12 complex (`tasks-v3.json`), before histogram/scatter/heatmap/stack/marks | 21/24 |
 | 4 | the same 12 complex tasks + 12 new (`tasks-v4.json`), after | 48/48 |
+| 5 | the 12 new tasks + 4 image tasks, incl. a "draw a diagram" trap (`tasks-v5.json`) | 32/32 |
 
 On the same tasks, round 4 used 46% fewer total tokens than the old tool,
 mostly because models stopped binning, pivoting and computing percentages
 themselves.
+
+Round 5 added the `image` kind. No data task was misrouted to it, and the
+trap ("draw a picture of our request path") still became a `flow`. Asked to
+draw a profile picture from a photo, models had earlier faked it with a
+heatmap pixel grid (5-6 attempts, up to 9.9M tokens); with `image` they built
+it in 1-3 attempts and 0.2-0.3M tokens. All of them asked for crop framing,
+which became `focus`, `zoom` and `ring`.

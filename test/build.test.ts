@@ -70,7 +70,7 @@ test("non-numeric value tells the model where the unit goes", () => {
 test("unknown kind lists valid kinds", () => {
   const n = normalize({ kind: "spiral", rows: [["a", 1]] });
   assert.ok(!n.ok);
-  assert.match(n.errors[0], /hbar, bar, line, histogram, scatter, heatmap, stat-row, table, flow/);
+  assert.match(n.errors[0], /hbar, bar, line, histogram, scatter, heatmap, image, stat-row, table, flow/);
 });
 
 test("error list is capped", () => {
@@ -450,4 +450,79 @@ test("large scatters label the points that sit off the trend", () => {
   rows[7][2] = 200;
   const r = build({ kind: "scatter", title: "t", rows }, quiet);
   assert.ok(r.ok && /tv-ptl[^>]*>p7</.test(r.html));
+});
+
+// ---------- image kind ----------
+
+const SAMPLE = join(EX, "data/sample.png");
+
+test("image: reads png size from the header and embeds a data URI", () => {
+  const n = normalize({ kind: "image", title: "t", file: SAMPLE });
+  assert.ok(n.ok && n.model.kind === "image");
+  if (!n.ok || n.model.kind !== "image") return;
+  assert.equal(n.model.natW, 192);
+  assert.equal(n.model.natH, 192);
+  assert.match(n.model.src, /^data:image\/png;base64,/);
+  const r = build({ kind: "image", title: "t", file: SAMPLE }, quiet);
+  assert.ok(r.ok && r.height === 192 + 16 && !/<script>/.test(r.html));
+});
+
+test("image: jpeg SOF size, EXIF rotation swaps axes", async () => {
+  const { sniffImage } = await import("../src/image.ts");
+  const sof = [0xff, 0xc0, 0x00, 0x11, 0x08, 0x01, 0x2c, 0x01, 0x90]; // h=300 w=400
+  const plain = Buffer.from([0xff, 0xd8, ...sof, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(sniffImage(plain), { mime: "image/jpeg", w: 400, h: 300 });
+  // APP1 Exif, big-endian TIFF, IFD0 with orientation 6
+  const tiff = [0x4d, 0x4d, 0, 0x2a, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0];
+  const app1 = [0xff, 0xe1, 0, 2 + 6 + tiff.length, ...Buffer.from("Exif\0\0"), ...tiff];
+  const rot = Buffer.from([0xff, 0xd8, ...app1, ...sof, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(sniffImage(rot), { mime: "image/jpeg", w: 300, h: 400 });
+});
+
+test("image: styles, shapes and aliases", () => {
+  const a = normalize({ kind: "avatar", title: "t", file: SAMPLE });
+  assert.ok(a.ok && a.model.kind === "image" && a.model.shape === "circle");
+  const p = normalize({ kind: "pixel-art", title: "t", file: SAMPLE, pixels: 500 });
+  assert.ok(p.ok && p.model.kind === "image" && p.model.style === "pixel" && p.model.pixels === 160);
+  const d = normalize({ kind: "image", title: "t", file: SAMPLE, style: "tinted", size: "small" });
+  assert.ok(d.ok && d.model.kind === "image" && d.model.style === "duotone" && d.model.width === 160);
+  const inferred = normalize({ title: "t", file: SAMPLE });
+  assert.ok(inferred.ok && inferred.model.kind === "image");
+});
+
+test("image: pixel style ships the fixed runtime; remote URLs and non-images are refused", () => {
+  const r = build({ kind: "image", title: "t", file: SAMPLE, style: "pixel" }, quiet);
+  assert.ok(r.ok && r.html.includes(`<script>${RUNTIME}</script>`) && /data-px="48"/.test(r.html));
+  const u = normalize({ kind: "image", title: "t", file: "https://example.com/a.png" });
+  assert.ok(!u.ok && /curl -sL -o/.test(u.errors[0]));
+  const bad = normalize({ kind: "image", title: "t", file: join(EX, "hbar.json") });
+  assert.ok(!bad.ok && /not a png, jpg/.test(bad.errors[0]));
+});
+
+test("image: focus and zoom frame the crop; ring draws an inset border", async () => {
+  const { cropBox } = await import("../src/image.ts");
+  // square picture, square frame, 2x around the top-left quarter: the img is 200% and pinned at 0,0
+  assert.deepEqual(cropBox(100, 100, 1, [0.25, 0.25], 2), { W: 200, H: 200, L: 0, T: 0, src: [0, 0, 0.5, 0.5] });
+  // wide 2:1 picture in a circle: cover makes it 200% wide; focus right edge clamps so no gap shows
+  assert.deepEqual(cropBox(200, 100, 1, [1, 0.5], 1).L, -100);
+  const n = normalize({ kind: "avatar", title: "t", file: SAMPLE, focus: "face", zoom: 1.5, ring: true });
+  assert.ok(n.ok && n.model.kind === "image");
+  if (!n.ok || n.model.kind !== "image") return;
+  assert.deepEqual(n.model.focus, [0.5, 0.4]);
+  assert.equal(n.model.zoom, 1.5);
+  assert.equal(n.model.ring, "var(--border)");
+  assert.deepEqual((normalize({ kind: "image", title: "t", file: SAMPLE, focus: [50, 30] }) as any).model.focus, [0.5, 0.3]);
+  assert.deepEqual((normalize({ kind: "image", title: "t", file: SAMPLE, focus: "top left" }) as any).model.focus, [0, 0]);
+  const r = build({ kind: "image", title: "t", file: SAMPLE, shape: "circle", focus: [0.5, 0.3], zoom: 2, ring: "accent", style: "pixel" }, quiet);
+  assert.ok(r.ok);
+  if (!r.ok) return;
+  assert.match(r.html, /class="tv-imf" style="width:200%;height:200%;left:-50%;top:-10%"/);
+  assert.match(r.html, /data-crop="0.25,0.05,0.5,0.5"/);
+  assert.match(r.html, /tv-ring/);
+  assert.match(r.html, /--rc:var\(--chart-1\)/);
+  // unframed images keep the plain cover markup; bad values warn and fall back
+  const plain = build({ kind: "image", title: "t", file: SAMPLE }, quiet);
+  assert.ok(plain.ok && !plain.html.includes(`class="tv-imf"`) && !plain.html.includes("data-crop="));
+  const w = build({ kind: "image", title: "t", file: SAMPLE, focus: "nose", zoom: 9 }, quiet);
+  assert.ok(w.ok && w.warnings.some((m) => /focus/.test(m)) && w.warnings.some((m) => /zoom 9/.test(m)));
 });
