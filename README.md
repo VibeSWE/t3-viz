@@ -125,6 +125,20 @@ ONLY=histogram,scatter node scripts/gallery.ts out.html
 and `src/page.ts` the stylesheet. Output goes to `$T3_VIZ_OUT_DIR` (default
 `$TMPDIR/t3-viz`).
 
+## Releasing
+
+Bump `version` in `package.json` and `VERSION` in `src/build.ts` (the build
+refuses a mismatch), merge, then push a matching tag:
+
+```sh
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+`.github/workflows/publish.yml` tests and publishes it with provenance. It
+authenticates with the `NPM_TOKEN` repo secret, or with npm trusted publishing
+once that is set up for this workflow on npmjs.com (then the secret can go).
+Publishing by hand also works: `npm login && npm publish`.
+
 ## Evals
 
 `eval/` holds the task sets used to test two small models (SubQ Savant 1.4
